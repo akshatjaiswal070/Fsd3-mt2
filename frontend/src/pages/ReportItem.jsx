@@ -1,0 +1,2 @@
+import { useNavigate } from 'react-router-dom'; import ItemForm from '../components/ItemForm.jsx'; import { createItem } from '../services/item.service.js';
+export default function ReportItem(){const navigate=useNavigate(); return <main className="page narrow"><p className="eyebrow">NEW REPORT</p><h1>Report an item</h1><p className="subtext">Share the details so your campus community can help.</p><ItemForm onSubmit={async data=>{await createItem(data);navigate('/browse');}}/></main>;}
