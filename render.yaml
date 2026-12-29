@@ -11,6 +11,8 @@ services:
         value: production
       - key: MONGODB_URI
         sync: false
+      - key: MONGO_URI
+        sync: false
       - key: CLIENT_URL
         fromService:
           type: web
@@ -24,4 +26,4 @@ services:
     staticPublishPath: dist
     envVars:
       - key: VITE_API_URL
-        value: https://campus-lost-found-api.onrender.com/api
+        value: https://campus-lost-found-api-8pjb.onrender.com/api
