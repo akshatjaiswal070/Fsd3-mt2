@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: campus-lost-found-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        fromService:
+          type: web
+          name: campus-lost-found-web
+          property: host
+  - type: web
+    name: campus-lost-found-web
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        value: https://campus-lost-found-api.onrender.com/api
