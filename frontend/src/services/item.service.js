@@ -1,4 +1,7 @@
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
+const configuredApi = import.meta.env.VITE_API_URL;
+const API = configuredApi && !configuredApi.includes('campus-lost-found-api.onrender.com')
+  ? configuredApi
+  : 'https://campus-lost-found-api-8pjb.onrender.com/api';
 async function request(path, options = {}) {
   const response = await fetch(`${API}${path}`, { headers: { 'Content-Type': 'application/json', ...options.headers }, ...options });
   const data = await response.json();
