@@ -15,7 +15,7 @@ app.use((error, req, res, next) => res.status(500).json({ message: error.message
 
 const port = process.env.PORT || 5000;
 if (process.env.NODE_ENV !== 'test') {
-  connectDatabase(process.env.MONGODB_URI).then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch((error) => {
+  connectDatabase(process.env.MONGO_URI || process.env.MONGODB_URI).then(() => app.listen(port, () => console.log(`API listening on ${port}`))).catch((error) => {
     console.error(error.message); process.exit(1);
   });
 }
