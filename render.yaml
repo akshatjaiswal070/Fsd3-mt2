@@ -14,10 +14,7 @@ services:
       - key: MONGO_URI
         sync: false
       - key: CLIENT_URL
-        fromService:
-          type: web
-          name: campus-lost-found-web
-          property: host
+        value: https://campus-lost-found-web-nags.onrender.com
   - type: web
     name: campus-lost-found-web
     runtime: static
