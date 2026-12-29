@@ -6,7 +6,8 @@ import itemRoutes from './routes/item.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_URL?.split(',') || '*' }));
+// The practice deployment is a public demo, so allow browser clients from any origin.
+app.use(cors());
 app.use(express.json());
 app.get('/api/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/api/items', itemRoutes);
