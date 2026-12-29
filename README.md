@@ -2,6 +2,10 @@
 
 A React, Express, and MongoDB practice project for reporting and managing lost and found campus items.
 
+Live site: https://campus-lost-found-web-nags.onrender.com
+
+API: https://campus-lost-found-api-8pjb.onrender.com
+
 ## Features
 
 - Dashboard counts for total, lost, found, open, and returned reports
